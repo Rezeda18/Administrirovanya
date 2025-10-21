@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTISORA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&family=Droid+Serif:wght@700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <link href="CSS/style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+        <div class="logo">
+            <img src="Image/ресурслого.png" alt="ARTISORA Logo">
+        </div>
+        <div class="menu-row">
+            <a href="page1.html" class="menu-item">Мастер-классы</a>
+            <div class="menu-item">Украшения на заказ</div>
+            <a href="Index.html" class="brand" style="font-family: 'DRUZHOK', serif">ARTISORA</a>
+            <div class="menu-item">Переработка украшений</div>
+            <div class="menu-item">Консультация</div>
+        </div>
+    </header>
+
+   <div class="container d-flex flex-wrap gap-4 justify-content-center my-5">
+        <!-- первый блок -->
+        <div class="block card p-4 shadow-sm" style="background-color: #E1DDD6;">
+            <label for="serviceSelect" class="form-label">Выберите услугу</label>
+           <select class="form-select mb-3" id="serviceSelect" onchange="updatePrice()"> <!-- выпадающ список -->
+                <option value="24990">Украшение на заказ</option>
+                <option value="15990">Мастер-классы</option>
+                <option value="20990">Переработка украшений</option>
+                <option value="5000">Консультация</option>
+            </select>
+
+            <label class="form-label">Цена</label>
+            <div class="price-container mb-3" style="font-size: 1.3rem;">
+                <span id="price">0</span><span> руб.</span>
+            </div>
+            <input type="text" class="form-control mb-3" id="name" placeholder="Имя">
+            <input type="text" class="form-control mb-3" id="surname" placeholder="Фамилия">
+
+            <label class="form-label">Выберите способ оплаты</label>
+            <div class="form-check mb-2">
+               <input type="radio" class="form-check-input" name="paymentMethod" id="bankCard"> <!-- связываю их вместе -->
+                <label for="bankCard" class="form-check-label">Банковская карта</label>
+            </div>
+            <div class="form-check">
+                <input type="radio" class="form-check-input" name="paymentMethod" id="installment"> <!--  просто стилизует-->
+              <label for="installment" class="form-check-label">Онлайн-рассрочка</label> <!--  чтобы текст был рядом с кнопкой-->
+            </div>
+        </div>
+
+        <!-- второй блок -->
+        <div class="block card p-4 shadow-lg" style="background-color: #E1DDD6;"> <!--карточка с отступами-->
+            <div class="logos text-end mb-3">
+                <img src="Image/карты.png" alt="MasterCard" style="height: 40px;">
+            </div>
+            <input type="text" class="form-control mb-3" id="cardNumber" placeholder="Номер карты" maxlength="16" pattern="\d*">
+            <div class="date-row d-flex gap-2 align-items-center">
+                <input type="text" class="form-control" id="month" placeholder="MM" maxlength="2" pattern="\d*">
+                <span>/</span>
+                <input type="text" class="form-control" id="year" placeholder="ГГ" maxlength="2" pattern="\d*">
+                <span class="cvc-note">CVC</span>
+                <input type="text" class="form-control" id="cvc" placeholder="CVC" maxlength="3" pattern="\d*">
+            </div>
+
+            <label class="form-label mt-4">Введите почту для получения квитанции</label>
+            <input type="email" class="form-control mb-3" id="email" placeholder="Введите почту">
+            <button class="btn pay-button w-100" onclick="validateForm()">Оплатить</button>
+
+            <div id="warning" class="alert alert-danger mt-3" style="display: none;">Вы не выбрали услугу</div>
+        </div>
+    </div>
+
+<!--ФУТЕР-->
+<div class="footer-section">
+    <div class="footer-left">
+        <p>г. Санкт-Петербург,<br>ул. Достоевского, д. 9<br>Email: artisora@gmail.com<br>Тел. 8 800 555 35 35</p>
+        <p class="subscribe-text">Подписывайтесь на нас</p>
+        <div class="social-icons">
+            <img src="Image/11.png" alt="Соцсеть 1">
+            <img src="Image/12.png" alt="Соцсеть 2">
+            <img src="Image/13.png" alt="Соцсеть 3">
+        </div>
+    </div>
+    <div class="footer-center">
+        <img src="Image/ресурслого2.png" alt="Логотип" class="footer-logo">
+        <span class="footer-title" style="font-family: 'DRUZHOK', serif">ARTISORA</span>
+    </div>
+    <div class="footer-right">
+        <p class="subscribe-prompt">Подпишитесь на наши обновления</p>
+        <div class="subscribe-form">
+            <input type="email" class="email-input" placeholder="Введите почту...">
+            <button class="subscribe-button">Отправить</button>
+        </div>
+        <p class="copy">&copy; 2024 Все права защищены</p>
+    </div>
+</div>
+
+	
+<script>
+//		обновление цены
+        function updatePrice() {
+            const serviceSelect = document.getElementById('serviceSelect');
+            const price = document.getElementById('price');
+            price.textContent = serviceSelect.value;
+        }
+//	проверка заполненности полей
+        function validateForm() {
+            let warningText = '';
+            const serviceSelect = document.getElementById('serviceSelect').value;
+            const name = document.getElementById('name').value;
+            const surname = document.getElementById('surname').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked');
+            const cardNumber = document.getElementById('cardNumber').value;
+            const month = document.getElementById('month').value;
+            const year = document.getElementById('year').value;
+            const cvc = document.getElementById('cvc').value;
+            const email = document.getElementById('email').value;
+//	предупреждения
+            if (!serviceSelect) warningText = 'Вы не выбрали услугу';
+            else if (!name || !surname) warningText = 'Вы не ввели ваши данные';
+            else if (!paymentMethod) warningText = 'Выберите способ оплаты';
+            else if (!cardNumber || !month || !year || !cvc) warningText = 'Введите данные карты';
+            else if (!email) warningText = 'Введите почту';
+// 	Если есть ошибка, показать предупреждение
+        	if (warningText) {
+            const warningDiv = document.getElementById('warning'); // Найти элемент предупреждения
+            warningDiv.textContent = warningText; // Установить текст предупреждения
+            warningDiv.style.display = 'block'; // Сделать предупреждение видимым
+
+            setTimeout(() => {
+                warningDiv.style.display = 'none';
+            }, 1500);
+        	} else {
+            // Если проверка успешна, показать сообщение об успехе
+            const secondBlock = document.querySelector('.block:nth-child(2)');
+            secondBlock.innerHTML = `
+                <div class="success-message">
+                    <img src="Image/галочка.png" alt="Успешно" class="success-icon">
+                    <p>Оплата прошла успешно!</p>
+                </div>
+            `;}
+        }
+	
+	document.querySelectorAll('input[inputmode="numeric"]').forEach(input => {
+    input.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, ''); // Удаляем все нечисловые символы
+    });
+	});
+	
+    </script>
+	
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
